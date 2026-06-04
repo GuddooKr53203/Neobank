@@ -1,0 +1,74 @@
+<app-navbar></app-navbar>
+
+<section class="axis-page">
+  <header class="axis-hero">
+    <h1>📄 Bills Management</h1>
+    <p>Track, pay, and manage all your recurring bills in one place.</p>
+  </header>
+
+  <!-- Controls -->
+  <div class="axis-content-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <h3 style="margin:0;">Your Bills</h3>
+    <a routerLink="/bills/create" class="nb-btn-primary" style="text-decoration:none;">＋ Create Bill</a>
+  </div>
+
+  <div *ngIf="error" class="axis-content-card nb-alert nb-alert-error">⚠️ {{ error }}</div>
+
+  <div *ngIf="loading" class="axis-content-card" style="text-align:center;padding:40px;">
+    <div class="nb-skeleton" style="width:70%;height:18px;margin:0 auto 10px;"></div>
+    <div class="nb-skeleton" style="width:50%;height:14px;margin:0 auto;"></div>
+  </div>
+
+  <div *ngIf="!loading && bills.length === 0" class="axis-content-card" style="text-align:center;padding:48px 24px;">
+    <div style="font-size:48px;margin-bottom:12px;">📋</div>
+    <h3 style="margin:0 0 8px;">No bills yet</h3>
+    <p style="color:#6b7280;margin:0 0 16px;">Create your first bill to start tracking payments.</p>
+    <a routerLink="/bills/create" class="nb-btn-primary" style="text-decoration:none;">Create Bill</a>
+  </div>
+
+  <!-- Bills Table -->
+  <div *ngIf="!loading && bills.length > 0" class="axis-content-card" style="padding:0;overflow:hidden;">
+    <div style="overflow-x:auto;">
+      <table class="nb-table">
+        <thead>
+          <tr>
+            <th class="nb-th">Biller</th>
+            <th class="nb-th">Due Date</th>
+            <th class="nb-th">Amount</th>
+            <th class="nb-th">Status</th>
+            <th class="nb-th">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of bills">
+            <td class="nb-td" style="font-weight:600;">{{ b.billerName }}</td>
+            <td class="nb-td">{{ b.dueDate }}</td>
+            <td class="nb-td" style="font-weight:700;">₹{{ b.amount | number:'1.2-2' }}</td>
+            <td class="nb-td">
+              <span class="nb-badge" [ngClass]="{
+                'nb-badge-success': b.status === 'PAID',
+                'nb-badge-warn': b.status === 'PENDING' && !b.remindMe,
+                'nb-badge-danger': b.status === 'OVERDUE' || b.remindMe
+              }">
+                {{ b.status }}
+                <span *ngIf="b.remindMe"> • DUE SOON</span>
+              </span>
+            </td>
+            <td class="nb-td">
+              <div style="display:flex;gap:6px;">
+                <button class="nb-btn-primary" style="padding:6px 14px;font-size:12px;"
+                        (click)="setStatus(b, 'PAID')" [disabled]="b.status !== 'PENDING'">
+                  ✓ Pay
+                </button>
+                <button class="nb-btn-secondary" style="padding:6px 14px;font-size:12px;"
+                        (click)="setStatus(b, 'OVERDUE')" [disabled]="b.status !== 'PENDING'">
+                  Overdue
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

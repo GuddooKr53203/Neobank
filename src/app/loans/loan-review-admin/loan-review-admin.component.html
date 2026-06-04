@@ -1,0 +1,44 @@
+<app-navbar></app-navbar>
+
+<section class="axis-page">
+  <header class="axis-hero">
+    <h1>✅ Loan Approval Queue</h1>
+    <p>Approve or reject pending customer applications.</p>
+  </header>
+
+  <div class="axis-content-card">
+    <div *ngIf="error" class="nb-alert nb-alert-error">⚠️ {{ error }}</div>
+    <p *ngIf="loading">Loading pending applications...</p>
+    <p *ngIf="!loading && applications.length === 0">No pending applications.</p>
+
+    <table *ngIf="!loading && applications.length > 0" class="nb-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Product</th>
+          <th>Amount</th>
+          <th>Tenure</th>
+          <th>Remarks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let app of applications">
+          <td>{{ app.id }}</td>
+          <td>{{ app.loanProductName }}</td>
+          <td>{{ app.requestedAmount }}</td>
+          <td>{{ app.requestedTenureMonths }}</td>
+          <td>
+            <input class="nb-input" [(ngModel)]="remarksById[app.id]" placeholder="Optional remarks" />
+          </td>
+          <td>
+            <div class="actions">
+              <button class="nb-btn-primary" (click)="decide(app.id, 'APPROVED')">Approve</button>
+              <button class="nb-btn-secondary" (click)="decide(app.id, 'REJECTED')">Reject</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

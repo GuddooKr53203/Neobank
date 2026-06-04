@@ -1,0 +1,57 @@
+<app-navbar></app-navbar>
+
+<section class="axis-page">
+  <header class="axis-hero">
+    <h1>📦 My Loan Accounts</h1>
+    <p>View your active loan accounts and open repayment schedules.</p>
+  </header>
+
+  <div class="axis-content-card" style="display:flex;justify-content:flex-end;">
+    <a class="nb-btn-primary" routerLink="/loans/apply" style="text-decoration:none;">Apply New Loan</a>
+  </div>
+
+  <div class="axis-content-card">
+    <div *ngIf="error" class="nb-alert nb-alert-error">⚠️ {{ error }}</div>
+    <p *ngIf="loading">Loading active loan accounts...</p>
+    <p *ngIf="!loading && dataSource.data.length === 0">No active loan accounts found.</p>
+
+    <div *ngIf="!loading && dataSource.data.length > 0" class="table-wrap">
+      <table mat-table [dataSource]="dataSource" matSort>
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Loan Account ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="productName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Product</th>
+          <td mat-cell *matCellDef="let row">{{ row.productName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="principalAmount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Principal</th>
+          <td mat-cell *matCellDef="let row">{{ formatCurrency(row.principalAmount) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="emiAmount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>EMI</th>
+          <td mat-cell *matCellDef="let row">{{ formatCurrency(row.emiAmount) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="tenureMonths">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Tenure</th>
+          <td mat-cell *matCellDef="let row">{{ row.tenureMonths }} months</td>
+        </ng-container>
+
+        <ng-container matColumnDef="disbursementDate">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Disbursement Date</th>
+          <td mat-cell *matCellDef="let row">{{ row.disbursementDate | date:'mediumDate' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="clickable-row" (click)="openSchedule(row)"></tr>
+      </table>
+
+      <mat-paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+    </div>
+  </div>
+</section>

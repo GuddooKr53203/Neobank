@@ -1,0 +1,75 @@
+<app-navbar></app-navbar>
+
+<section class="axis-page">
+  <header class="axis-hero">
+    <h1>✅ Loan Decisions</h1>
+    <p>Approve or reject pending applications with remarks.</p>
+  </header>
+
+  <div class="axis-content-card">
+    <div *ngIf="error" class="nb-alert nb-alert-error">⚠️ {{ error }}</div>
+    <p *ngIf="loading">Loading pending applications...</p>
+    <p *ngIf="!loading && dataSource.data.length === 0">No pending applications.</p>
+
+    <div *ngIf="!loading && dataSource.data.length > 0" class="table-wrap">
+      <table mat-table [dataSource]="dataSource" matSort>
+        <ng-container matColumnDef="applicantName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Applicant</th>
+          <td mat-cell *matCellDef="let row">{{ row.applicantName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="loanProductName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Product</th>
+          <td mat-cell *matCellDef="let row">{{ row.loanProductName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="requestedAmount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Amount</th>
+          <td mat-cell *matCellDef="let row">{{ formatCurrency(row.requestedAmount) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="requestedTenureMonths">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Tenure (Months)</th>
+          <td mat-cell *matCellDef="let row">{{ row.requestedTenureMonths }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="createdAt">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Applied Date</th>
+          <td mat-cell *matCellDef="let row">{{ row.createdAt | date:'mediumDate' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Action</th>
+          <td mat-cell *matCellDef="let row">
+            <div class="actions">
+              <button class="nb-btn-primary" (click)="openDecisionModal(row, 'APPROVED')">Approve</button>
+              <button class="nb-btn-secondary" (click)="openDecisionModal(row, 'REJECTED')">Reject</button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <mat-paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+    </div>
+  </div>
+</section>
+
+<div class="decision-modal-backdrop" *ngIf="modalOpen">
+  <div class="decision-modal">
+    <h3>{{ selectedDecision === 'APPROVED' ? 'Approve Application' : 'Reject Application' }}</h3>
+    <p *ngIf="selectedRow">Application #{{ selectedRow.id }} — {{ selectedRow.applicantName }}</p>
+
+    <label class="nb-label">Remarks</label>
+    <textarea class="nb-input" rows="4" [(ngModel)]="remarks" placeholder="Enter remarks (optional)"></textarea>
+
+    <div class="actions">
+      <button class="nb-btn-secondary" (click)="closeDecisionModal()" [disabled]="submitting">Cancel</button>
+      <button class="nb-btn-primary" (click)="submitDecision()" [disabled]="submitting">
+        {{ submitting ? 'Saving...' : 'Submit Decision' }}
+      </button>
+    </div>
+  </div>
+</div>

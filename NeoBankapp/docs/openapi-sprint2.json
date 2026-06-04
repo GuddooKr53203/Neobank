@@ -1,0 +1,33 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "NeoBank Platform API - Sprint 2",
+    "version": "1.0.0",
+    "description": "Budgeting, Bills, and Rewards endpoints for Sprint 2."
+  },
+  "paths": {
+    "/api/budgets": {
+      "post": { "summary": "Create monthly budget" },
+      "get": { "summary": "List budgets for authenticated user" }
+    },
+    "/api/budgets/{userId}/{month}": {
+      "get": { "summary": "Get budget summary for a user and month" }
+    },
+    "/api/budgets/{id}": {
+      "delete": { "summary": "Delete budget entry" }
+    },
+    "/api/bills": {
+      "post": { "summary": "Create bill" },
+      "get": { "summary": "List my bills" }
+    },
+    "/api/bills/{id}": {
+      "get": { "summary": "Get bill by id" }
+    },
+    "/api/bills/{id}/status": {
+      "patch": { "summary": "Update bill status" }
+    },
+    "/api/rewards/{userId}": {
+      "get": { "summary": "Get reward balance by user id" }
+    }
+  }
+}

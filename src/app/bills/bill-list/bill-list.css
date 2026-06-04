@@ -1,0 +1,5 @@
+:host { display: block; }
+.axis-hero{
+  background: linear-gradient(135deg, #003A8F 0%, #1C75BC 60%, #002f73 100%);
+}
+/* All styling handled by global design system (nb-table, nb-badge, nb-btn, axis-page, axis-hero, axis-content-card) */

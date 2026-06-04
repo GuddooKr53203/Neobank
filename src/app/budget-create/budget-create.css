@@ -1,0 +1,12 @@
+:host { display: block; }
+
+.field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2693dc;
+}
+.axis-hero{
+  background: linear-gradient(90deg, #2693dc 0%, #1e3c72 100%);
+}

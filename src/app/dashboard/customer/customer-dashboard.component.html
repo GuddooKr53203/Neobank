@@ -1,0 +1,150 @@
+<app-navbar></app-navbar>
+
+<section class="dash">
+  <!-- Hero Greeting -->
+  <header class="dash__hero">
+    <div class="dash__hero-content">
+      <span class="dash__hero-badge">👋 Welcome back</span>
+      <h1>{{ profileName || 'Customer' }}</h1>
+      <p>Here's your financial overview at a glance.</p>
+    </div>
+    <div class="dash__hero-actions">
+      <a routerLink="/accounts" class="dash__hero-btn">＋ New Account</a>
+      <a routerLink="/transactions" class="dash__hero-btn dash__hero-btn--outline">💸 Transfer</a>
+    </div>
+  </header>
+
+  <!-- KPI Cards -->
+  <div class="dash__kpi-grid">
+    <div class="dash__kpi">
+      <div class="dash__kpi-icon" style="background:#ecfdf5;color:#059669;">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="dash__kpi-body">
+        <span class="dash__kpi-label">Total Balance</span>
+        <span class="dash__kpi-value">{{ formatCurrency(getTotalBalance()) }}</span>
+      </div>
+    </div>
+    <div class="dash__kpi">
+      <div class="dash__kpi-icon" style="background:#eff6ff;color:#2563eb;">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
+      </div>
+      <div class="dash__kpi-body">
+        <span class="dash__kpi-label">Accounts</span>
+        <span class="dash__kpi-value">{{ accounts.length }}</span>
+      </div>
+    </div>
+    <div class="dash__kpi">
+      <div class="dash__kpi-icon" style="background:#fdf2f8;color:#97144d;">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-6.219-8.56"/><path d="M21 3v6h-6"/></svg>
+      </div>
+      <div class="dash__kpi-body">
+        <span class="dash__kpi-label">Budgets</span>
+        <a routerLink="/budgets/dashboard" class="dash__kpi-link">View →</a>
+      </div>
+    </div>
+    <div class="dash__kpi">
+      <div class="dash__kpi-icon" style="background:#fffbeb;color:#d97706;">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="dash__kpi-body">
+        <span class="dash__kpi-label">Rewards</span>
+        <a routerLink="/rewards" class="dash__kpi-link">Earn →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="dash__card" style="text-align:center;padding:48px;">
+    <div class="nb-skeleton" style="width:60%;height:20px;margin:0 auto 12px;border-radius:8px;"></div>
+    <div class="nb-skeleton" style="width:40%;height:16px;margin:0 auto;border-radius:8px;"></div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="dash__card nb-alert nb-alert-error">⚠️ {{ error }}</div>
+
+  <!-- Main Grid -->
+  <div *ngIf="!loading" class="dash__main">
+    <!-- Accounts List -->
+    <div class="dash__card">
+      <div class="dash__card-header">
+        <h2>Your Accounts</h2>
+        <span class="dash__card-count" *ngIf="accounts.length > 0">{{ accounts.length }} active</span>
+      </div>
+
+      <div *ngIf="accounts.length === 0" class="dash__empty">
+        <div class="dash__empty-icon">🏦</div>
+        <h3>No accounts yet</h3>
+        <p>Open your first bank account to get started.</p>
+        <a routerLink="/accounts" class="nb-btn-primary" style="text-decoration:none;">Open Account</a>
+      </div>
+
+      <div *ngIf="accounts.length > 0" class="dash__account-list">
+        <div *ngFor="let account of accounts" class="dash__account-item">
+          <div class="dash__account-left">
+            <div class="dash__account-badge" [ngClass]="'badge-' + account.accountType.toLowerCase()">
+              {{ account.accountType === 'SAVING' ? '💰' : '🏢' }}
+            </div>
+            <div>
+              <strong class="dash__account-type">{{ getAccountTypeLabel(account.accountType) }}</strong>
+              <span class="dash__account-num">{{ account.accountNumber }}</span>
+            </div>
+          </div>
+          <div class="dash__account-right">
+            <span class="dash__account-balance">{{ formatCurrency(account.balance) }}</span>
+            <a routerLink="/transactions" class="dash__account-action">View →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="dash__card">
+      <div class="dash__card-header">
+        <h2>Quick Actions</h2>
+      </div>
+
+      <div class="dash__quick-grid">
+        <a routerLink="/transactions" class="dash__quick-item">
+          <span class="dash__quick-icon" style="background:#ecfdf5;color:#059669;">💸</span>
+          <span class="dash__quick-label">Transfer</span>
+        </a>
+        <a routerLink="/budgets/create" class="dash__quick-item">
+          <span class="dash__quick-icon" style="background:#fdf2f8;color:#97144d;">📊</span>
+          <span class="dash__quick-label">New Budget</span>
+        </a>
+        <a routerLink="/bills/create" class="dash__quick-item">
+          <span class="dash__quick-icon" style="background:#fffbeb;color:#d97706;">📄</span>
+          <span class="dash__quick-label">Add Bill</span>
+        </a>
+        <a routerLink="/rewards" class="dash__quick-item">
+          <span class="dash__quick-icon" style="background:#fef2f2;color:#dc2626;">⭐</span>
+          <span class="dash__quick-label">Rewards</span>
+        </a>
+        <a routerLink="/bills" class="dash__quick-item">
+          <span class="dash__quick-icon" style="background:#eff6ff;color:#2563eb;">📋</span>
+          <span class="dash__quick-label">My Bills</span>
+        </a>
+        <a routerLink="/accounts" class="dash__quick-item">
+          <span class="dash__quick-icon" style="background:#f0fdf4;color:#16a34a;">🏦</span>
+          <span class="dash__quick-label">Accounts</span>
+        </a>
+        <a routerLink="/loans/apply" class="dash__quick-item">
+          <span class="dash__quick-icon" style="background:#f5f3ff;color:#7c3aed;">🏦</span>
+          <span class="dash__quick-label">Apply Loan</span>
+        </a>
+      </div>
+
+      <!-- Benefits -->
+      <div class="dash__benefits">
+        <h3>Why NeoBank360?</h3>
+        <div class="dash__benefits-list">
+          <span>🔒 Secure digital banking</span>
+          <span>⚡ Instant transfers</span>
+          <span>📊 Smart budgeting</span>
+          <span>🏆 Reward points</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

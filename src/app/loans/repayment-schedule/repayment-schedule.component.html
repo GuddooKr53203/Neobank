@@ -1,0 +1,88 @@
+<app-navbar></app-navbar>
+
+<section class="axis-page">
+  <header class="axis-hero">
+    <h1>📆 Repayment Schedule</h1>
+    <p>Loan Account #{{ loanAccountId }}</p>
+  </header>
+
+  <div class="axis-content-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a routerLink="/loans/my-loans" class="nb-btn-secondary" style="text-decoration:none;">← Back to My Loans</a>
+
+    <div style="display:flex;align-items:center;gap:8px;">
+      <label class="nb-label" style="margin:0;">Status Filter</label>
+      <select class="nb-input" style="min-width:180px;" [value]="statusFilter" (change)="onStatusFilterChange(($any($event.target)).value)">
+        <option value="ALL">ALL</option>
+        <option value="PENDING">PENDING</option>
+        <option value="PAID">PAID</option>
+        <option value="OVERDUE">OVERDUE</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="axis-content-card">
+    <div *ngIf="error" class="nb-alert nb-alert-error" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <span> {{ error }}</span>
+      <button class="nb-btn-secondary" (click)="loadSchedule()" [disabled]="loading || actionLoading">Retry</button>
+    </div>
+    <p *ngIf="loading">Loading repayment schedule...</p>
+    <p *ngIf="!loading && dataSource.data.length === 0">
+      No repayment schedule rows found for account #{{ loanAccountId }}
+      <span *ngIf="statusFilter !== 'ALL'">with status {{ statusFilter }}</span>.
+    </p>
+
+    <div *ngIf="!loading && dataSource.data.length > 0" class="table-wrap">
+      <table mat-table [dataSource]="dataSource" matSort>
+        <ng-container matColumnDef="installmentNumber">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Instalment #</th>
+          <td mat-cell *matCellDef="let row">{{ row.installmentNumber }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="dueDate">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Due Date</th>
+          <td mat-cell *matCellDef="let row">{{ row.dueDate | date:'mediumDate' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="emiAmount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>EMI Amount</th>
+          <td mat-cell *matCellDef="let row">{{ formatCurrency(row.emiAmount) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="principalComponent">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Principal</th>
+          <td mat-cell *matCellDef="let row">{{ formatCurrency(row.principalComponent) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="interestComponent">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Interest</th>
+          <td mat-cell *matCellDef="let row">{{ formatCurrency(row.interestComponent) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="paymentStatus">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="status-badge" [ngClass]="statusClass(row.paymentStatus)">{{ row.paymentStatus }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let row">
+            <button class="nb-btn-primary" (click)="markAsPaid(row)" [disabled]="row.paymentStatus === 'PAID' || actionLoading">
+              {{ row.paymentStatus === 'PAID' ? 'Paid' : 'Mark Paid' }}
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <mat-paginator [pageSize]="12" [pageSizeOptions]="[12, 24, 60]" showFirstLastButtons></mat-paginator>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+      <button class="nb-btn-secondary" (click)="loadSchedule()" [disabled]="loading || actionLoading">Refresh</button>
+    </div>
+  </div>
+</section>

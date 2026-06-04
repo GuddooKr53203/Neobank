@@ -1,0 +1,82 @@
+:host { display: block; }
+
+/* ── Budget Row ───────────────────────────────────────────── */
+.budget-row {
+  padding: 16px 0;
+  border-bottom: 1px solid #f1f3f9;
+}
+.budget-row:last-child { border-bottom: none; }
+
+.budget-row__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.budget-row__category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.budget-row__icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 18px;
+  background: #f1f3f9;
+}
+
+.budget-row__icon.cat-groceries     { background: #ecfdf5; }
+.budget-row__icon.cat-utilities     { background: #fffbeb; }
+.budget-row__icon.cat-rent          { background: #eff6ff; }
+
+/* ✅ changed pink → SBI light blue */
+.budget-row__icon.cat-entertainment { background: #e3efff; }
+
+.budget-row__icon.cat-transfer      { background: #f0fdf4; }
+.budget-row__icon.cat-other         { background: #f8fafc; }
+
+.budget-row__category strong {
+  font-size: 15px;
+  color: #1f2937;
+  text-transform: capitalize;
+}
+
+.budget-row__numbers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.budget-row__spent { font-weight: 700; color: #374151; }
+.budget-row__sep   { color: #d0d5e0; }
+.budget-row__limit { color: #6b7280; }
+
+/* ── Progress Bar ─────────────────────────────────────────── */
+.budget-row__bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #f1f3f9;
+  overflow: hidden;
+}
+
+.budget-row__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  min-width: 4px;
+}
+
+/* ✅ (kept same — green, amber, red are logical colors not theme colors) */
+.budget-row__fill.green { background: linear-gradient(90deg, #059669, #34d399); }
+.budget-row__fill.amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.budget-row__fill.red   { background: linear-gradient(90deg, #dc2626, #f87171); }
+.axis-hero{
+  background: #1C75BC;
+}

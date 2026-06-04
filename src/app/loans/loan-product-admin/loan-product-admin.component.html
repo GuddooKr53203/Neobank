@@ -1,0 +1,53 @@
+<app-navbar></app-navbar>
+
+<section class="axis-page">
+  <header class="axis-hero">
+    <h1>🛠️ Loan Product Configuration</h1>
+    <p>Create and manage loan products, limits, rates, and allowed tenures.</p>
+  </header>
+
+  <div class="axis-content-card" style="max-width: 760px; margin: 0 auto;">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="loan-grid">
+      <input class="nb-input" formControlName="productName" placeholder="Product Name" />
+      <input class="nb-input" type="number" step="0.01" formControlName="minAmount" placeholder="Min Amount" />
+      <input class="nb-input" type="number" step="0.01" formControlName="maxAmount" placeholder="Max Amount" />
+      <input class="nb-input" type="number" step="0.0001" formControlName="annualInterestRate" placeholder="Annual Interest Rate (%)" />
+      <input class="nb-input" formControlName="allowedTenuresCsv" placeholder="Allowed tenures, comma separated (e.g. 12,24,36)" />
+
+      <div *ngIf="error" class="nb-alert nb-alert-error">⚠️ {{ error }}</div>
+      <div *ngIf="success" class="nb-alert nb-alert-success">✅ {{ success }}</div>
+
+      <div style="display:flex; gap: 8px;">
+        <button class="nb-btn-primary" type="submit" [disabled]="submitting">
+          {{ editingProductId ? 'Update Product' : 'Create Product' }}
+        </button>
+        <button class="nb-btn-secondary" type="button" (click)="resetForm()">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="axis-content-card" style="margin-top: 16px;">
+    <h3>Configured Products</h3>
+    <table class="nb-table" *ngIf="products.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Range</th>
+          <th>Rate</th>
+          <th>Tenures</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td>{{ p.productName }}</td>
+          <td>{{ p.minAmount }} - {{ p.maxAmount }}</td>
+          <td>{{ p.annualInterestRate }}%</td>
+          <td>{{ p.allowedTenures.join(', ') }}</td>
+          <td><button class="nb-btn-secondary" type="button" (click)="edit(p)">Edit</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="products.length === 0">No loan products configured yet.</p>
+  </div>
+</section>

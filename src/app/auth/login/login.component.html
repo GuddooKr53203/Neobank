@@ -1,0 +1,51 @@
+<app-navbar></app-navbar>
+
+<section class="login-page">
+  <div class="login-shell">
+    <aside class="brand-pane">
+      <p class="brand-chip">NEOBANK360</p>
+      <h1>Welcome Back</h1>
+      <p>Sign in to continue your secure banking session.</p>
+      <ul class="brand-perks">
+        <li>🔒 Bank-grade security</li>
+        <li>⚡ Instant access to all features</li>
+        <li>📊 Real-time financial analytics</li>
+      </ul>
+    </aside>
+
+    <section class="login-card">
+      <div class="form-box">
+        <h2>Login</h2>
+        <p class="subtitle">Access your account securely</p>
+
+        <div *ngIf="errorMessage" class="nb-alert nb-alert-error" style="margin-bottom:16px;">
+          ⚠️ {{ errorMessage }}
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="you@example.com" />
+          <small class="field-error" *ngIf="hasError('email', 'required')">Email is required.</small>
+          <small class="field-error" *ngIf="hasError('email', 'email')">Enter a valid email.</small>
+
+          <label>Password</label>
+          <div class="password-wrap">
+            <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Enter password" />
+            <button type="button" class="pwd-toggle" (click)="togglePasswordVisibility()">
+              {{ showPassword ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          <small class="field-error" *ngIf="hasError('password', 'required')">Password is required.</small>
+
+          <button type="submit" class="submit-btn" [disabled]="loading">
+            {{ loading ? '⏳ Signing in...' : 'Sign In' }}
+          </button>
+        </form>
+
+        <p class="footer-text">
+          Don't have an account? <a routerLink="/register">Register here</a>
+        </p>
+      </div>
+    </section>
+  </div>
+</section>

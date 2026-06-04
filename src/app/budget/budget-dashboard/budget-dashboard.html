@@ -1,0 +1,102 @@
+<app-navbar></app-navbar>
+
+<section class="axis-page">
+  <header class="axis-hero">
+    <h1>📊 Budget Dashboard</h1>
+    <p>Track your spending by category — stay in control of your finances.</p>
+  </header>
+
+  <!-- Controls Bar -->
+  <div class="axis-content-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <label style="font-size:13px;font-weight:600;color:#6b7280;">Month:</label>
+      <input type="month" [(ngModel)]="selectedMonth" (change)="onMonthChange()" class="nb-input"
+             style="width:180px;padding:8px 12px;" />
+    </div>
+    <!-- ✅ button color comes from CSS (kept same here) -->
+    <a routerLink="/budgets/create" class="nb-btn-primary" style="text-decoration:none;">
+      ＋ Create Budget
+    </a>
+  </div>
+
+  <!-- Error / Loading / Empty states -->
+  <div *ngIf="error" class="axis-content-card nb-alert nb-alert-error">⚠️ {{ error }}</div>
+
+  <div *ngIf="loading" class="axis-content-card" style="text-align:center;padding:40px;">
+    <div class="nb-skeleton" style="width:60%;height:20px;margin:0 auto 12px;"></div>
+    <div class="nb-skeleton" style="width:40%;height:16px;margin:0 auto;"></div>
+  </div>
+
+  <div *ngIf="!loading && !error && rows.length === 0" class="axis-content-card" style="text-align:center;padding:48px 24px;">
+    <div style="font-size:48px;margin-bottom:12px;">📋</div>
+    <h3 style="margin:0 0 8px;">No budgets yet</h3>
+    <p style="color:#6b7280;margin:0 0 16px;">Create your first budget to start tracking spending.</p>
+    <a routerLink="/budgets/create" class="nb-btn-primary" style="text-decoration:none;">Create Budget</a>
+  </div>
+
+  <!-- KPI Summary Row -->
+  <div *ngIf="!loading && rows.length > 0" class="nb-kpi-grid axis-content-card" style="border:none;box-shadow:none;padding:0;background:transparent;">
+    <div class="nb-kpi">
+      <div class="kpi-icon" style="background:#ecfdf5;color:#059669;">📈</div>
+      <div class="kpi-label">Total Budget</div>
+      <div class="kpi-value">₹{{ totalLimit() | number:'1.0-0' }}</div>
+    </div>
+    <div class="nb-kpi">
+      <div class="kpi-icon" style="background:#fef2f2;color:#dc2626;">💸</div>
+      <div class="kpi-label">Total Spent</div>
+      <div class="kpi-value">₹{{ totalSpent() | number:'1.0-0' }}</div>
+    </div>
+    <div class="nb-kpi">
+      <div class="kpi-icon" style="background:#eff6ff;color:#2563eb;">💰</div>
+      <div class="kpi-label">Remaining</div>
+      <div class="kpi-value">₹{{ totalLimit() - totalSpent() | number:'1.0-0' }}</div>
+    </div>
+    <div class="nb-kpi">
+      <!-- ✅ ONLY color change here -->
+      <div class="kpi-icon" style="background:#e3efff;color:#003A8F;">📊</div>
+      <div class="kpi-label">Categories</div>
+      <div class="kpi-value">{{ rows.length }}</div>
+    </div>
+  </div>
+
+  <!-- Tip -->
+  <div *ngIf="!loading && rows.length > 0" class="axis-content-card nb-alert nb-alert-info" style="font-size:13px;">
+    💡 Spent amounts auto-calculate from your <strong>DEBIT</strong> transactions.
+    Use keywords like <em>grocery, rent, netflix, electricity</em> in descriptions.
+  </div>
+
+  <!-- Budget Cards -->
+  <div *ngIf="!loading && rows.length > 0" class="axis-content-card">
+    <h3 style="margin:0 0 18px;">Category Breakdown</h3>
+
+    <div *ngFor="let r of rows" class="budget-row">
+      <div class="budget-row__header">
+        <div class="budget-row__category">
+          <span class="budget-row__icon" [ngClass]="'cat-' + r.category.toLowerCase()">{{ categoryIcon(r.category) }}</span>
+          <strong>{{ r.category }}</strong>
+        </div>
+        <div class="budget-row__numbers">
+          <span class="budget-row__spent">₹{{ r.spentAmount | number:'1.0-0' }}</span>
+          <span class="budget-row__sep">/</span>
+          <span class="budget-row__limit">₹{{ r.limitAmount | number:'1.0-0' }}</span>
+          <span class="nb-badge" [ngClass]="{
+            'nb-badge-success': utilizationPct(r) < 75,
+            'nb-badge-warn': utilizationPct(r) >= 75 && utilizationPct(r) < 100,
+            'nb-badge-danger': utilizationPct(r) >= 100
+          }">{{ utilizationPct(r) }}%</span>
+        </div>
+      </div>
+      <div class="budget-row__bar">
+        <div class="budget-row__fill" [ngClass]="barClass(r)" [style.width.%]="cappedWidthPct(r)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="axis-content-card" *ngIf="rows.length > 0">
+    <h3 style="margin:0 0 16px;">Visual Breakdown</h3>
+    <div style="max-width:400px;margin:0 auto;">
+      <canvas id="budgetChart"></canvas>
+    </div>
+  </div>
+</section>

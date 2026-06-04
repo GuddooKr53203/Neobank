@@ -1,0 +1,60 @@
+<app-navbar></app-navbar>
+
+<section class="axis-page">
+  <header class="axis-hero">
+    <h1>⭐ Rewards</h1>
+    <p>Earn points by paying bills on time. Track your balance and benefits.</p>
+  </header>
+
+  <div *ngIf="error" class="axis-content-card nb-alert nb-alert-error">⚠️ {{ error }}</div>
+
+  <div *ngIf="loading" class="axis-content-card" style="text-align:center;padding:48px;">
+    <div class="nb-skeleton" style="width:80px;height:80px;border-radius:50%;margin:0 auto 16px;"></div>
+    <div class="nb-skeleton" style="width:120px;height:20px;margin:0 auto;"></div>
+  </div>
+
+  <!-- Points Hero Card -->
+  <div *ngIf="!loading && reward" class="axis-content-card reward-hero-card">
+    <div class="reward-glow"></div>
+    <div class="reward-points-ring">
+      <span class="reward-points-number">{{ reward.pointsBalance }}</span>
+      <span class="reward-points-label">POINTS</span>
+    </div>
+    <p class="reward-updated">Last updated: {{ reward.lastUpdated | date:'medium' }}</p>
+  </div>
+
+  <!-- How to Earn -->
+  <div *ngIf="!loading && reward" class="axis-content-card">
+    <h3 style="margin:0 0 16px;">🎯 How to Earn Points</h3>
+    <div class="earn-grid">
+      <div class="earn-item">
+        <span class="earn-icon" style="background:#ecfdf5;color:#059669;">✓</span>
+        <div>
+          <strong>Pay Bills On Time</strong>
+          <p>Earn <span class="earn-highlight">+10 points</span> per bill paid</p>
+        </div>
+      </div>
+      <div class="earn-item">
+        <span class="earn-icon" style="background:#eff6ff;color:#2563eb;">💳</span>
+        <div>
+          <strong>Make Transactions</strong>
+          <p>Stay active to unlock bonus rewards</p>
+        </div>
+      </div>
+      <div class="earn-item">
+        <span class="earn-icon" style="background:#fffbeb;color:#d97706;">📊</span>
+        <div>
+          <strong>Stay Under Budget</strong>
+          <p>Coming soon — bonus for disciplined spending</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !reward && !error" class="axis-content-card" style="text-align:center;padding:48px 24px;">
+    <div style="font-size:48px;margin-bottom:12px;">🏆</div>
+    <h3 style="margin:0 0 8px;">No reward points yet</h3>
+    <p style="color:#6b7280;margin:0 0 16px;">Pay a bill to start earning points!</p>
+    <a routerLink="/bills" class="nb-btn-primary" style="text-decoration:none;">Go to Bills</a>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "NeoBank360 Sprint 3 - Loan Management APIs",
+    "version": "sprint3",
+    "description": "Export placeholder for Sprint 3 FR-5 endpoints. Replace with runtime export from /v3/api-docs after final verification."
+  },
+  "paths": {
+    "/api/loans/products": {
+      "post": {"summary": "Create loan product (ADMIN)"},
+      "get": {"summary": "List loan products"}
+    },
+    "/api/loans/products/{id}": {
+      "get": {"summary": "Get loan product by id"}
+    },
+    "/api/loans/apply": {
+      "post": {"summary": "Submit loan application"}
+    },
+    "/api/loans/my-applications": {
+      "get": {"summary": "List authenticated user applications"}
+    },
+    "/api/loans/admin/applications": {
+      "get": {"summary": "List applications for admin review"}
+    },
+    "/api/loans/{loanApplicationId}/decision": {
+      "put": {"summary": "Approve or reject application (ADMIN)"}
+    },
+    "/api/loans/my-accounts": {
+      "get": {"summary": "List authenticated user loan accounts"}
+    },
+    "/api/loans/{loanAccountId}/repayments": {
+      "get": {"summary": "Get repayment schedule"}
+    },
+    "/api/loans/{loanAccountId}/repayments/{repaymentId}/pay": {
+      "patch": {"summary": "Mark repayment instalment as PAID"}
+    }
+  }
+}

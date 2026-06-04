@@ -1,0 +1,38 @@
+<app-navbar></app-navbar>
+
+<section class="profile-wrap">
+  <div class="profile-card">
+    <div class="header">
+      <h2>My Profile</h2>
+      <span class="badge" [class.admin]="role === 'ADMIN'">{{ role || 'CUSTOMER' }}</span>
+    </div>
+
+    <p class="sub">View and update your account details.</p>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="form">
+      <label>Full Name</label>
+      <input type="text" formControlName="fullName" placeholder="Enter full name" />
+
+      <label>Email</label>
+      <input type="email" formControlName="email" readonly />
+
+      <label>Role</label>
+      <input type="text" formControlName="role" readonly />
+
+      <button type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Saving...' : 'Update Profile' }}
+      </button>
+    </form>
+
+    <p class="ok" *ngIf="success">{{ success }}</p>
+    <p class="err" *ngIf="error">{{ error }}</p>
+
+    <div *ngIf="role === 'ADMIN'" style="margin-top: 14px; padding: 10px; border: 1px solid #dbeafe; border-radius: 10px; background: #f8fbff;">
+      <strong>Admin Controls</strong>
+      <p style="margin: 6px 0 0; color: #374151; font-size: 13px;">
+        You have admin access. Admin-only navigation and screens are enabled for this account.
+      </p>
+    </div>
+  </div>
+</section>
+

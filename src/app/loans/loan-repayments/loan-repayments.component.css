@@ -1,0 +1,13 @@
+.nb-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nb-table th,
+.nb-table td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px;
+}
+.axis-hero{
+  background: linear-gradient(135deg, #003A8F 0%, #1C75BC 60%, #002f73 100%);
+}

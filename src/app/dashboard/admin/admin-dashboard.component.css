@@ -1,0 +1,201 @@
+.admin-dashboard-container {
+  min-height: calc(100vh - 52px);
+  background: linear-gradient(180deg, #ffffff 0%, #f6f7fb 100%);
+  padding: 24px 16px;
+}
+
+.header-section {
+  max-width: 1400px;
+  margin: 0 auto 24px;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, #003A8F 0%, #1C75BC 100%);
+  border-radius: 16px;
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(0, 58, 143, 0.24);
+}
+
+.header-content h1 { margin: 0 0 8px; font-size: 30px; font-weight: 700; }
+.header-content .subtitle { margin: 0; font-size: 15px; opacity: 0.94; }
+
+.main-content { max-width: 1400px; margin: 0 auto; }
+
+.filters-section,
+.accounts-table-section,
+.loading-state,
+.empty-state,
+.no-results {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e6e8ef;
+  box-shadow: 0 10px 28px rgba(16, 24, 40, 0.08);
+}
+
+.filters-section { padding: 24px; margin-bottom: 20px; }
+
+.filters-wrapper {
+  display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-end; flex-wrap: wrap;
+}
+
+.search-box { flex: 1; min-width: 250px; }
+
+.search-input,
+.filter-select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d2d6e2;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: .2s ease;
+}
+
+.search-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: #003A8F;
+  box-shadow: 0 0 0 3px rgba(0, 58, 143, 0.16);
+}
+
+.filter-group { display: flex; flex-direction: column; gap: 6px; }
+
+.filter-group label {
+  font-size: 12px; font-weight: 700; color: #374151; text-transform: uppercase; letter-spacing: .5px;
+}
+
+.btn {
+  padding: 10px 16px; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: all .2s ease; text-decoration: none;
+}
+
+.btn-export {
+  background: linear-gradient(135deg, #003A8F 0%, #1C75BC 100%);
+  color: #fff;
+}
+
+.btn-export:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 58, 143, 0.25);
+}
+
+.btn-secondary { background: #f3f4f8; color: #374151; border: 1px solid #e6e8ef; }
+.btn-secondary:hover { background: #eceff6; }
+
+.btn-link {
+  background: transparent;
+  color: #003A8F;
+  text-decoration: underline;
+  padding: 6px 12px;
+}
+.btn-link:hover { opacity: .85; }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: linear-gradient(180deg, #fff 0%, #faf7fa 100%);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #ecdde5;
+}
+
+.stat-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #003A8F;
+}
+
+.alert { padding: 12px 16px; border-radius: 10px; margin-bottom: 24px; font-size: 14px; font-weight: 600; }
+.alert-error { background: #fdeceb; color: #b42318; border: 1px solid #f8d0cc; }
+
+.loading-state, .empty-state, .no-results {
+  text-align: center;
+  padding: 56px 20px;
+  color: #6b7280;
+}
+
+.accounts-table-section { overflow: hidden; }
+.table-responsive { overflow-x: auto; }
+
+.accounts-table { width: 100%; border-collapse: collapse; }
+
+.accounts-table thead {
+  background: #faf8fb;
+  border-bottom: 2px solid #ecdde5;
+}
+
+.accounts-table th {
+  padding: 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.accounts-table tbody tr {
+  border-bottom: 1px solid #eff1f6;
+  transition: background-color .2s ease;
+}
+
+.accounts-table tbody tr:hover { background-color: #fcfbfd; }
+
+.accounts-table td {
+  padding: 16px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.account-number {
+  font-family: 'Courier New', monospace;
+  letter-spacing: .5px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* ✅ balance color */
+.balance {
+  font-weight: 700;
+  color: #003A8F;
+}
+
+.badge, .status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-saving, .status-active {
+  background: #e9f8ee;
+  color: #1f7a3e;
+}
+
+/* ✅ replaced pink badge */
+.badge-current {
+  background: #e3efff;
+  color: #003A8F;
+}
+
+@media (max-width: 768px) {
+  .filters-wrapper { flex-direction: column; }
+  .search-box, .filter-group, .filter-select, .btn-export { width: 100%; min-width: 100%; }
+  .stats-row { grid-template-columns: 1fr; }
+  .accounts-table { font-size: 12px; }
+  .accounts-table th, .accounts-table td { padding: 12px 8px; }
+  .account-number { word-break: break-all; }
+}

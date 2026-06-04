@@ -1,0 +1,38 @@
+<app-navbar></app-navbar>
+
+<section class="axis-page">
+  <header class="axis-hero">
+    <h1>📆 Repayment Schedule</h1>
+    <p>Loan Account #{{ loanAccountId }}</p>
+  </header>
+
+  <div class="axis-content-card">
+    <p *ngIf="loading">Loading repayments...</p>
+    <div *ngIf="error" class="nb-alert nb-alert-error">⚠️ {{ error }}</div>
+
+    <table *ngIf="!loading && !error && repayments.length > 0" class="nb-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Due Date</th>
+          <th>EMI</th>
+          <th>Principal</th>
+          <th>Interest</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of repayments">
+          <td>{{ row.installmentNumber }}</td>
+          <td>{{ row.dueDate }}</td>
+          <td>{{ formatCurrency(row.emiAmount) }}</td>
+          <td>{{ formatCurrency(row.principalComponent) }}</td>
+          <td>{{ formatCurrency(row.interestComponent) }}</td>
+          <td>{{ row.paymentStatus }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!loading && !error && repayments.length === 0">No repayments found for this loan account.</p>
+  </div>
+</section>

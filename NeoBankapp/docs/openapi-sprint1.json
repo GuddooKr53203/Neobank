@@ -1,0 +1,54 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "NeoBank Platform API - Sprint 1",
+    "version": "sprint1",
+    "description": "Exported/curated OpenAPI artifact for Sprint 1 foundational modules (FR-1/FR-2)."
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register new user"
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Login and issue JWT"
+      }
+    },
+    "/api/users/me": {
+      "get": {
+        "summary": "Get current user profile"
+      },
+      "put": {
+        "summary": "Update current user profile"
+      }
+    },
+    "/api/admin/users": {
+      "get": {
+        "summary": "List all users (ADMIN)"
+      }
+    },
+    "/api/accounts": {
+      "post": {
+        "summary": "Create account"
+      },
+      "get": {
+        "summary": "List my accounts"
+      }
+    },
+    "/api/accounts/{id}": {
+      "get": {
+        "summary": "Get my account by id"
+      }
+    },
+    "/api/accounts/{id}/transactions": {
+      "get": {
+        "summary": "Get account transactions"
+      },
+      "post": {
+        "summary": "Create account transaction"
+      }
+    }
+  }
+}
